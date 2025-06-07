@@ -10,19 +10,19 @@ def update_after_computer():
     flag += 1
 
 def computer_move():
-    buttons = [button1, button2, button3, button4, button5, button6, button7, button8, button9]
+    buttons = [btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9]
     empty_buttons = [btn for btn in buttons if btn["text"] == ""]
 
     # All possible winning combos
     combos = [
-        (button1, button2, button3),
-        (button4, button5, button6),
-        (button7, button8, button9),
-        (button1, button5, button9),
-        (button3, button5, button7),
-        (button1, button4, button7),
-        (button2, button5, button8),
-        (button3, button6, button9)
+        (btn1, btn2, btn3),
+        (btn4, btn5, btn6),
+        (btn7, btn8, btn9),
+        (btn1, btn5, btn9),
+        (btn3, btn5, btn7),
+        (btn1, btn4, btn7),
+        (btn2, btn5, btn8),
+        (btn3, btn6, btn9)
     ]
 
     # Step 1: Can computer win?
@@ -70,18 +70,18 @@ def ButtonClick(button):
         button["bg"] = "black"
         x_o=False
         xo=False
-        
-        checkforwin()
         flag+=1
+        checkforwin()
+        
     elif button["text"]=="" and not x_o:
         button["text"]="O"
         button['fg']='blue'
         button["bg"] = "black"
         x_o=True
         xo=True
-        
-        checkforwin()
         flag+=1
+        checkforwin()
+        
 """
 1 2 3
 4 5 6
@@ -95,7 +95,7 @@ def ButtonClick(button):
 
 
 def checkforwin():
-    global button1, button2, button3, button4, button5, button6, button7, button8, button9, flag,x,y,w,z
+    global button1, button2, button3, button4, button5, button6, button7, button8, button9, flag,x,y,w,z,btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9
     winning_combinations = [
         (button1, button2, button3),
         (button4, button5, button6),
@@ -113,6 +113,31 @@ def checkforwin():
             nm1["text"]=player1+": "+str(x)
             z=z+1
             nm3['text']=nm+": "+str(z)
+            reset_game("Player X won!")   
+            return
+        elif all(btn["text"] == "O" for btn in combo):
+            y=y+1
+            nm2["text"]=player2+": "+str(y)
+            w=w+1
+            cmp['text']=cpnm+": "+str(w)
+            reset_game("Player O won!")
+            return
+    winning_combinations1 = [
+        (btn1, btn2, btn3),
+        (btn4, btn5, btn6),
+        (btn7, btn8, btn9),
+        (btn1, btn5, btn9),
+        (btn3, btn5, btn7),
+        (btn1, btn4, btn7),
+        (btn2, btn5, btn8),
+        (btn3, btn6, btn9)
+    ]
+    for combo in winning_combinations1:
+        if all(btn["text"] == "X" for btn in combo):
+            x=x+1
+            nm1["text"]=player1+": "+str(x)
+            z=z+1
+            nm3['text']=nm+": "+str(z)
             reset_game("Player X won!")
             return
         elif all(btn["text"] == "O" for btn in combo):
@@ -122,6 +147,7 @@ def checkforwin():
             cmp['text']=cpnm+": "+str(w)
             reset_game("Player O won!")
             return
+    
     
     if flag == 9:
         reset_game("Game Tied")
@@ -136,7 +162,13 @@ def reset_game(message):
         btn["text"] = ""
         btn["bg"] = "gray"
     messagebox.showinfo("Tic Tac Toe", message)
+    buttons = [btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9]
+    for btn in buttons:
+        btn["text"] = ""
+        btn["bg"] = "gray"
+    
 def human():
+
     selct.pack_forget()  
     start_mode.pack(pady=100)
 
@@ -169,15 +201,25 @@ def compNext():
     if cul!="":
         nm=cul
         nm3['text']=cul+': '+str(z)
-        cmp['text']='computer: '+str(W)
+        cmp['text']='computer: '+str(w)
         start_mode1.pack_forget()
         computer.pack()
         board.pack()
+        back1Next.pack()
 def comp1next():
     selct.pack_forget()  
     start_mode1.pack()
-
-   
+def compBack():
+    start_mode1.pack_forget()
+    entryb2.delete(0, END)
+    selct.pack()
+def compBackgame():
+    computer.pack_forget()
+    board.pack_forget()
+    back1Next.pack_forget()
+    reset_game( 'Game Over')
+    entryb2.delete(0, END)
+    selct.pack()
 
 window = Tk()
 #window.geometry("400x500")
@@ -276,46 +318,56 @@ form.pack()
 start_mode1=Frame(window,background='black')
 Label(start_mode1,text="Player 1 enter your name",fg="green",background='black',font=(" Geometric	",25,"bold")).pack()
 entryb2=Entry(start_mode1,fg="green",background='gray',border=2,font=(" Geometric	",25,"bold"))
-entryb2.pack(pady=20)
-Button(start_mode1,text="Next",fg="green",background='blue',font=(" Geometric	",25,"bold"),command=compNext).pack(pady=20)
+entryb2.pack(pady=20) 
+goNextBack=Frame(start_mode1,background='black')
+btn10=Button(goNextBack,text="Next",fg="green",background='blue',font=(" Geometric	",25,"bold"),command=compNext)
+btn11=Button(goNextBack,text="Back",fg="green",background='blue',font=(" Geometric	",25,"bold"),command=compBack)
+btn11.grid(row=0,column=0,padx=20)
+btn10.grid(row=0,column=1,padx=20)
+goNextBack.pack()
 
 
 
 
 
 computer=Frame(window,background='black')
+back1Next=Frame(window,background='black')
+back1=Button(back1Next,text="Back",fg="green",background='blue',font=(" Geometric	",25,"bold"),command=compBackgame)
+back1.grid(row=0,column=0)
+
 nm3=Label(computer,text='',fg="white",background='red',font=(" Geometric	",25,"bold"))
 cmp=Label(computer,text='computer',fg="white",background='blue',font=(" Geometric	",25,"bold"))
-nm3.grid(row=0,column=1,padx=80,pady=30)
-cmp.grid(row=0,column=2,padx=80,pady=30)
+nm3.grid(row=1,column=1,pady=30,padx=80)
+cmp.grid(row=1,column=2,padx=80,pady=30)
 board=Frame(window)
-button1 = Button(board, text="", font=("arial", 60, "bold"),
-                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(button1))
-button1.grid(row=0, column=0)
-button2 = Button(board, text="", font=("arial", 60, "bold"),
-                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(button2))
-button2.grid(row=0, column=1)
-button3 = Button(board, text="", font=("arial", 60, "bold"),
-                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(button3))
-button3.grid(row=0, column=2)
+btn1 = Button(board, text="", font=("arial", 60, "bold"),
+                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(btn1))
+btn1.grid(row=0, column=0)
+btn2 = Button(board, text="", font=("arial", 60, "bold"),
+                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(btn2))
+btn2.grid(row=0, column=1)
+btn3 = Button(board, text="", font=("arial", 60, "bold"),
+                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(btn3))
+btn3.grid(row=0, column=2)
 
-button4 = Button(board, text="", font=("arial", 60, "bold"),
-                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(button4))
-button4.grid(row=1, column=0)
-button5 = Button(board, text="", font=("arial", 60, "bold"),
-                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(button5))
-button5.grid(row=1, column=1)
-button6 = Button(board, text="", font=("arial", 60, "bold"),
-                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(button6))
-button6.grid(row=1, column=2)
+btn4 = Button(board, text="", font=("arial", 60, "bold"),
+                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(btn4))
+btn4.grid(row=1, column=0)
+btn5 = Button(board, text="", font=("arial", 60, "bold"),
+                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(btn5))
+btn5.grid(row=1, column=1)
+btn6 = Button(board, text="", font=("arial", 60, "bold"),
+                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(btn6))
+btn6.grid(row=1, column=2)
 
-button7 = Button(board, text="", font=("arial", 60, "bold"),
-                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(button7))
-button7.grid(row=2, column=0)
-button8 = Button(board, text="", font=("arial", 60, "bold"),
-                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(button8))
-button8.grid(row=2, column=1)
-button9 = Button(board, text="", font=("arial", 60, "bold"),
-                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(button9))
-button9.grid(row=2, column=2)
+btn7 = Button(board, text="", font=("arial", 60, "bold"),
+                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(btn7))
+btn7.grid(row=2, column=0)
+btn8 = Button(board, text="", font=("arial", 60, "bold"),
+                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(btn8))
+btn8.grid(row=2, column=1)
+btn9 = Button(board, text="", font=("arial", 60, "bold"),
+                 bg="gray", fg="white", width=3, command=lambda: ButtonClick1(btn9))
+btn9.grid(row=2, column=2)
+
 window.mainloop()
