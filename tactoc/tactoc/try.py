@@ -14,7 +14,7 @@ def update_after_computer():
     flag += 1
 
 def computer_move():
-    pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\790532__weak_hero__mouse-click.wav").play()
+    pygame.mixer.Sound("tactoc\\790532__weak_hero__mouse-click.wav").play()
     buttons = [btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9]
     empty_buttons = [btn for btn in buttons if btn["text"] == ""]
 
@@ -59,7 +59,7 @@ def computer_move():
 def ButtonClick1(button):
     global x_o, flag
     button["bg"] = "black"
-    pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\790532__weak_hero__mouse-click.wav").play()
+    pygame.mixer.Sound("tactoc\\790532__weak_hero__mouse-click.wav").play()
     if button["text"] == "" and x_o:
         button["text"] = "X"
         x_o = False
@@ -71,7 +71,7 @@ def ButtonClick(button):
     global x_o,flag
     
     if button["text"]=="" and x_o:
-        pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\790532__weak_hero__mouse-click.wav").play()
+        pygame.mixer.Sound("tactoc\\790532__weak_hero__mouse-click.wav").play()
         button["text"]="X"
         button['fg']='red'
         button["bg"] = "black"
@@ -81,7 +81,7 @@ def ButtonClick(button):
         checkforwin()
         
     elif button["text"]=="" and not x_o:
-        pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\790532__weak_hero__mouse-click.wav").play()
+        pygame.mixer.Sound("tactoc\\790532__weak_hero__mouse-click.wav").play()
         button["text"]="O"
         button['fg']='blue'
         button["bg"] = "black"
@@ -195,7 +195,7 @@ def reset_game(message):
             result1= str(x)+" : "+str(y)
             result = Label(window, text=result1, fg="white", background='black', font=(" Geometric	", 30, "bold"))
             result.pack()
-            pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\747349__luhninja__victory-success-win-sound-guitar-dry.wav").play()
+            pygame.mixer.Sound("tactoc\\747349__luhninja__victory-success-win-sound-guitar-dry.wav").play()
             reset_game("")
             retry_button = Button(window, text="Play Again", command=lambda: back(), fg="green", background='blue', font=(" Geometric	", 20, "bold"))
             retry_button.pack(pady=20)
@@ -206,7 +206,7 @@ def reset_game(message):
             result1= str(x)+" : "+str(y)
             result = Label(window, text=result1, fg="white", background='black', font=(" Geometric	", 30, "bold"))
             result.pack()
-            pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\747349__luhninja__victory-success-win-sound-guitar-dry.wav").play()
+            pygame.mixer.Sound("tactoc\\747349__luhninja__victory-success-win-sound-guitar-dry.wav").play()
             reset_game("")
             retry_button = Button(window, text="Play Again", command=lambda: back(), fg="green", background='blue', font=(" Geometric	", 20, "bold"))
             retry_button.pack(pady=20)
