@@ -14,7 +14,7 @@ def update_after_computer():
     flag += 1
 
 def computer_move():
-    pygame.mixer.Sound("tactoc\\790532__weak_hero__mouse-click.wav").play()
+    pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\790532__weak_hero__mouse-click.wav").play()
     buttons = [btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9]
     empty_buttons = [btn for btn in buttons if btn["text"] == ""]
 
@@ -59,7 +59,7 @@ def computer_move():
 def ButtonClick1(button):
     global x_o, flag
     button["bg"] = "black"
-    pygame.mixer.Sound("tactoc\\790532__weak_hero__mouse-click.wav").play()
+    pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\790532__weak_hero__mouse-click.wav").play()
     if button["text"] == "" and x_o:
         button["text"] = "X"
         x_o = False
@@ -71,7 +71,7 @@ def ButtonClick(button):
     global x_o,flag
     
     if button["text"]=="" and x_o:
-        pygame.mixer.Sound("tactoc\\790532__weak_hero__mouse-click.wav").play()
+        pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\790532__weak_hero__mouse-click.wav").play()
         button["text"]="X"
         button['fg']='red'
         button["bg"] = "black"
@@ -81,7 +81,7 @@ def ButtonClick(button):
         checkforwin()
         
     elif button["text"]=="" and not x_o:
-        pygame.mixer.Sound("tactoc\\790532__weak_hero__mouse-click.wav").play()
+        pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\790532__weak_hero__mouse-click.wav").play()
         button["text"]="O"
         button['fg']='blue'
         button["bg"] = "black"
@@ -161,7 +161,7 @@ def checkforwin():
         reset_game("Game Tied")
 
 def reset_game(message):
-    global x_o, flag , y , number_round ,yy,x
+    global x_o, flag , y , number_round ,yy,x,ent
     x_o = True
     flag = 0
     yy=yy+1
@@ -188,6 +188,7 @@ def reset_game(message):
         result.pack_forget()
     
     if str(number_round) == str(yy):
+       if ent:
         if x > y:
             form2.pack_forget()
             winner_label = Label(window, text=f"{player1} wins the game!", fg="green", background='black', font=(" Geometric	", 30, "bold"))
@@ -195,9 +196,9 @@ def reset_game(message):
             result1= str(x)+" : "+str(y)
             result = Label(window, text=result1, fg="white", background='black', font=(" Geometric	", 30, "bold"))
             result.pack()
-            pygame.mixer.Sound("tactoc\\747349__luhninja__victory-success-win-sound-guitar-dry.wav").play()
+            #pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\747349__luhninja__victory-success-win-sound-guitar-dry.wav").play()
             reset_game("")
-            retry_button = Button(window, text="Play Again", command=lambda: back(), fg="green", background='blue', font=(" Geometric	", 20, "bold"))
+            retry_button = Button(window, text="Play Again", command= back, fg="green", background='blue', font=(" Geometric	", 20, "bold"))
             retry_button.pack(pady=20)
         elif y > x:
             form2.pack_forget()
@@ -206,9 +207,9 @@ def reset_game(message):
             result1= str(x)+" : "+str(y)
             result = Label(window, text=result1, fg="white", background='black', font=(" Geometric	", 30, "bold"))
             result.pack()
-            pygame.mixer.Sound("tactoc\\747349__luhninja__victory-success-win-sound-guitar-dry.wav").play()
+            #pygame.mixer.Sound("C:\\Users\\HP OMEN\\Downloads\\tactoc\\747349__luhninja__victory-success-win-sound-guitar-dry.wav").play()
             reset_game("")
-            retry_button = Button(window, text="Play Again", command=lambda: back(), fg="green", background='blue', font=(" Geometric	", 20, "bold"))
+            retry_button = Button(window, text="Play Again", command= back, fg="green", background='blue', font=(" Geometric	", 20, "bold"))
             retry_button.pack(pady=20)
         elif y== x:
             form2.pack_forget()
@@ -218,7 +219,7 @@ def reset_game(message):
             result = Label(window, text=result1, fg="white", background='black', font=(" Geometric	", 30, "bold"))
             result.pack()
             reset_game("")
-            retry_button = Button(window, text="Play Again", command=lambda: back(), fg="green", background='blue', font=(" Geometric	", 20, "bold"))
+            retry_button = Button(window, text="Play Again", command=back, fg="green", background='blue', font=(" Geometric	", 20, "bold"))
             retry_button.pack(pady=20)
     else:
       buttons = [button1, button2, button3, button4, button5, button6, button7, button8, button9]
@@ -250,7 +251,8 @@ def next():
 
 
 def next2():
-    global player2,y
+    global player2,y,ent
+    ent=True
     name24=entry2.get()
     if name24 !="":
         player2=name24
@@ -264,8 +266,9 @@ def next2():
         messagebox.showwarning(message="Please submit you name!")
 
 def compNext():
-    global z,w,nm,cpnm
+    global z,w,nm,cpnm, ent
     cul=entryb2.get()
+    z,w=0,0
     if cul!="":
         nm=cul
         nm3['text']=cul+': '+str(z)
@@ -273,6 +276,8 @@ def compNext():
         start_mode1.pack_forget()
         computer.pack()
         board.pack()
+        ent=False
+        
         back1Next.pack()
 def comp1next():
     selct.pack_forget()  
@@ -282,9 +287,11 @@ def compBack():
     entryb2.delete(0, END)
     selct.pack()
 def compBackgame():
+    global z,w, nm, cpnm
     computer.pack_forget()
     board.pack_forget()
     back1Next.pack_forget()
+    z,w=0,0
     reset_game( '')
     entryb2.delete(0, END)
     selct.pack()
